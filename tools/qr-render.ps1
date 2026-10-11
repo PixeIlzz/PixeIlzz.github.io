@@ -1,9 +1,22 @@
+param(
+  # Donde se guarda el PNG. Por defecto, qr.png en la raiz del repo.
+  [string]$Salida
+)
+
 Add-Type -AssemblyName System.Drawing
 
-$sp  = "C:\Users\Javier\AppData\Local\Temp\claude\C--Users-Javier-Documents-Portfolio-Web\db1cc24d-fc1b-434a-b893-3bccd5c7580d\scratchpad\matrixH.txt"
-$dir = "C:\Users\Javier\Documents\Portfolio-Web\Pixellz.github.io"
-$rows = @(Get-Content $sp)
+# Rutas relativas al propio script: funciona desde cualquier carpeta y en
+# cualquier maquina donde este clonado el repo, se llame como se llame.
+$repo = Split-Path -Parent $PSScriptRoot
+$sp   = Join-Path $PSScriptRoot 'qr-matrix-H.txt'
+if (-not $Salida) { $Salida = Join-Path $repo 'qr.png' }
+
+$rows = @(Get-Content $sp | Where-Object { $_.Trim() -ne '' })
 $n = $rows.Count
+# Las posiciones de localizadores y alineacion de abajo son las de la version 4.
+if ($n -ne 33 -or ($rows | Where-Object { $_.Length -ne 33 })) {
+  throw "qr-matrix-H.txt debe ser 33x33 (version 4); tiene $n filas"
+}
 $s = 30
 # Grosor del borde y zona muda, en modulos. El borde va a ras del canto de
 # la imagen; la zona muda es el ambar que queda entre el borde y el codigo.
@@ -99,7 +112,7 @@ $plate = ($logoMods + $gapMods + $gapMods) * $s
 $lw = $logoMods * $s
 $pp = New-RR ($cx - $plate / 2) ($cx - $plate / 2) $plate $plate (1.7 * $s)
 $g.FillPath($bg, $pp); $pp.Dispose()
-$logo = New-Object System.Drawing.Bitmap("$dir\Logo.png")
+$logo = New-Object System.Drawing.Bitmap((Join-Path $repo 'Logo.png'))
 $lp = New-RR ($cx - $lw / 2) ($cx - $lw / 2) $lw $lw (1.5 * $s)
 $g.SetClip($lp)
 $g.DrawImage($logo, ($cx - $lw / 2), ($cx - $lw / 2), $lw, $lw)
@@ -118,15 +131,17 @@ $bp.Dispose(); $pen.Dispose()
 $g.ResetClip()
 $outer.Dispose()
 $g.Dispose(); $fg.Dispose(); $bg.Dispose()
-$bmp.Save("$dir\qr.png", [System.Drawing.Imaging.ImageFormat]::Png)
+$bmp.Save($Salida, [System.Drawing.Imaging.ImageFormat]::Png)
 $bmp.Dispose()
 
-$bordeExt = $inset + $penW / 2
-$mudaPx = ($m * $s) - $bordeExt
+# El trazo esta centrado en $inset, asi que va de 0 (a ras del canto) a $penW.
+$bordeInt = $inset + $penW / 2
+$mudaPx = ($m * $s) - $bordeInt
 $mudaMod = [math]::Round(($mudaPx / $s), 2)
-$bytes = (Get-Item "$dir\qr.png").Length
+$bytes = (Get-Item $Salida).Length
 $ocupa = [math]::Round((100 * $n / ($n + $m + $m)), 1)
+Write-Output "guardado en $Salida"
 Write-Output "imagen cuadrada de $tot px, $bytes bytes"
-Write-Output "borde de $penW px, a $bordeExt px del canto"
+Write-Output "borde de $penW px, a ras del canto"
 Write-Output "zona muda entre borde y QR: $mudaMod modulos, minimo 4"
 Write-Output "el QR ocupa el $ocupa por ciento del ancho"

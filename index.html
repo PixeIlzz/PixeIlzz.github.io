@@ -113,6 +113,11 @@ code{font-family:var(--mono);font-size:.88em;color:#c4ccd6}
   transform:skewX(-17.6deg);transform-origin:top right;
 }
 .hero-wolf{position:relative;width:168px;height:auto;display:block}
+/* El <picture> solo elige formato: sin caja propia, el <img> sigue siendo
+   el hijo directo de .hero-inner (item del grid a partir de 860px). El
+   <source> no se oculta solo y, sin esto, ocuparia la primera celda. */
+.hero-pic{display:contents}
+.hero-pic source{display:none}
 .hero-text{position:relative;margin-top:22px}
 .hello{margin:0;font-family:var(--head);font-weight:600;font-size:.9rem;letter-spacing:.32em;color:var(--gold)}
 .hero h1{margin:6px 0 0;font-size:2.5rem;font-weight:800;letter-spacing:-.01em;color:#f1f4f9}
@@ -376,7 +381,10 @@ footer .socials{margin:0}
 <header class="hero" id="top">
   <div class="wide hero-inner">
     <div class="yellow" aria-hidden="true"></div>
-    <img class="hero-wolf" src="assets/wolf.png" alt="Logo PixellzDEV" width="567" height="560">
+    <picture class="hero-pic">
+      <source srcset="assets/wolf.webp" type="image/webp">
+      <img class="hero-wolf" src="assets/wolf.png" alt="Logo PixellzDEV" width="567" height="560">
+    </picture>
     <div class="hero-text">
       <p class="hello">FRAN LEÓN</p>
       <h1>Gameplay Programmer</h1>
@@ -414,7 +422,7 @@ footer .socials{margin:0}
   <h2 class="sec-title" lang="en">Gameplay reel</h2>
   <div class="reel" id="reel-player">
     <button type="button" aria-label="Reproducir reel / Play reel">
-      <img src="assets/reel-thumb.png" alt="" width="1280" height="720" loading="lazy">
+      <img src="assets/reel-thumb.jpg" alt="" width="1280" height="720" loading="lazy">
     </button>
   </div>
   <p class="reel-alt"><span lang="es">¿No carga?</span><span lang="en">Not loading?</span>
