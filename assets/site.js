@@ -147,17 +147,15 @@
 })();
 
 /* videos de clip: play al verse (>=35 %) y pause al salir.
-   Con prefers-reduced-motion no se reproducen solos: se muestran los controles. */
+   Son clips mudos de gameplay: se reproducen solos siempre. */
 (function(){
   var vids = document.querySelectorAll('video.autoplay-view');
   if (!vids.length) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (reduce || !('IntersectionObserver' in window)) {
+  if (!('IntersectionObserver' in window)) {
     for (var i=0;i<vids.length;i++){
-      vids[i].removeAttribute('autoplay');
-      vids[i].pause();
-      if (!vids[i].hasAttribute("data-bg")) vids[i].controls = true;
+      vids[i].preload = 'auto';
+      var q = vids[i].play();
+      if (q && q['catch']) q['catch'](function(){});
     }
     return;
   }
