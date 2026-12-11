@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es" data-title-es="The Last Nightmare — Fran León" data-title-en="The Last Nightmare — Fran León" data-desc-es="Un terror cooperativo para hasta 4 amigos atrapados en una pesadilla compartida que vuelve a empezar cada vez que mueres." data-desc-en="A co-op horror game for up to 4 friends trapped in a shared nightmare that starts over every time you die.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Last Nightmare — Fran León</title>
+<meta name="description" content="Un terror cooperativo para hasta 4 amigos atrapados en una pesadilla compartida que vuelve a empezar cada vez que mueres.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12151b">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pixeilzz.github.io/the-last-nightmare/">
+<meta property="og:title" content="The Last Nightmare — Fran León">
+<meta property="og:description" content="A co-op horror game for up to 4 friends trapped in a shared nightmare that starts over every time you die.">
+<meta property="og:image" content="https://pixeilzz.github.io/assets/tln/og-tln.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+/* Fija el idioma antes de pintar el body: sin parpadeo. */
+(function(){
+  var l=null;
+  try{ l=localStorage.getItem('lang'); }catch(e){}
+  if(l!=='es'&&l!=='en'){
+    l=((navigator.language||'es').toLowerCase().indexOf('es')===0)?'es':'en';
+  }
+  var r=document.documentElement;
+  r.setAttribute('data-lang',l);
+  r.lang=l;
+})();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  <symbol id="i-itch" viewBox="0 0 24 24"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></symbol>
+  <symbol id="i-linktree" viewBox="0 0 24 24"><path d="m13.73635 5.85251 4.00467-4.11665 2.3248 2.3808-4.20064 4.00466h5.9085v3.30473h-5.9365l4.22865 4.10766-2.3248 2.3338L12.0005 12.099l-5.74052 5.76852-2.3248-2.3248 4.22864-4.10766h-5.9375V8.12132h5.9085L3.93417 4.11666l2.3248-2.3808 4.00468 4.11665V0h3.4727zm-3.4727 10.30614h3.4727V24h-3.4727z"/></symbol>
+</svg>
+
+<div class="topbar" id="top">
+  <div class="wide">
+    <a class="brand" href="../" aria-label="Fran León"><img src="../assets/favicon.png" alt="" width="32" height="32"><span>Fran León</span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#sobre"><span lang="es">Sobre el juego</span><span lang="en">About the game</span></a>
+      <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
+      <a href="#desarrollo"><span lang="es">Desarrollo</span><span lang="en">Development</span></a>
+      <a href="#detras"><span lang="es">Historias</span><span lang="en">Stories</span></a>
+    </nav>
+    <div class="langtoggle" role="group" aria-label="Idioma / Language">
+      <button type="button" id="btn-es" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" id="btn-en" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="g-hero">
+  <video class="g-hero-video autoplay-view" src="../assets/tln/hero.mp4" poster="../assets/tln/hero.jpg" width="1280" height="720" data-bg aria-hidden="true" tabindex="-1" autoplay muted loop playsinline></video>
+  <div class="wide g-hero-inner">
+    <p class="g-kicker" lang="es">Astral Studio · Terror cooperativo · 1–4 jugadores</p>
+    <p class="g-kicker" lang="en">Astral Studio · Co-op horror · 1–4 players</p>
+    <h1>The Last Nightmare</h1>
+    <span class="badge" lang="es">En desarrollo · alfa v0.1.14</span><span class="badge" lang="en">In development · alpha v0.1.14</span>
+    <p class="g-pitch" lang="es">Un terror cooperativo para hasta 4 amigos atrapados en una pesadilla compartida que vuelve a empezar cada vez que mueres.</p>
+    <p class="g-pitch" lang="en">A co-op horror game for up to 4 friends trapped in a shared nightmare that starts over every time you die.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://linktr.ee/pixellzdev" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linktree"/></svg><span lang="es">Sigue el desarrollo</span><span lang="en">Follow development</span></a>
+      <a class="btn" href="../"><span lang="es">Volver al portfolio</span><span lang="en">Back to portfolio</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wide g-main">
+
+<!-- ============ SOBRE EL JUEGO ============ -->
+<section class="block g-sec" id="sobre">
+  <p class="eyebrow" lang="es">Sobre el juego</p>
+  <p class="eyebrow" lang="en">About the game</p>
+  <h2 class="sec-title" lang="es">Una pesadilla compartida</h2>
+  <h2 class="sec-title" lang="en">A shared nightmare</h2>
+  <div class="about-game">
+    <div>
+      <p lang="es">Eres un niño que no deja de tener pesadillas, y esta vez no estás solo: tus amigos están atrapados contigo. Hospitales, mansiones, circos… pesadillas sin sentido entre sí de las que solo saldréis si averiguáis por qué estáis ahí. Resolved puzles, escondeos y no hagáis ruido, porque lo que vive aquí os ve, os oye y no olvida. Y si morís, la pesadilla vuelve a empezar.</p>
+      <p lang="en">You're a kid who can't stop having nightmares, and this time you're not alone: your friends are trapped with you. Hospitals, mansions, circuses… nightmares that make no sense together, and the only way out is to find out why you're there. Solve puzzles, hide, and keep quiet, because whatever lives here can see you, hear you, and doesn't forget. And if you die, the nightmare starts over.</p>
+      <p class="insp" lang="es">Inspirado en la estética de los Backrooms y en terrores cooperativos como R.E.P.O. y Lethal Company.</p>
+      <p class="insp" lang="en">Inspired by the Backrooms aesthetic and co-op horror games like R.E.P.O. and Lethal Company.</p>
+      <p class="tone" lang="es">Terror psicológico, jumpscares… y gritos por el chat de voz.</p>
+      <p class="tone" lang="en">Psychological horror, jumpscares… and screams over voice chat.</p>
+    </div>
+    <figure class="fig">
+      <video class="clip autoplay-view" src="../assets/tln/loop.mp4" poster="../assets/tln/loop.jpg" width="1280" height="720" aria-label="El bucle de la pesadilla / The nightmare loop" muted loop playsinline preload="none"></video>
+      <figcaption lang="es">Si mueres, la pesadilla vuelve a empezar.</figcaption>
+      <figcaption lang="en">Die, and the nightmare starts over.</figcaption>
+    </figure>
+  </div>
+  <div class="feats">
+    <article class="feat">
+      <img src="../assets/tln/session.jpg" width="1280" height="720" loading="lazy" alt="Un grupo de jugadores avanzando juntos" data-alt-es="Un grupo de jugadores avanzando juntos" data-alt-en="A group of players moving together">
+      <div class="feat-body">
+        <h4 lang="es">Cooperativo hasta 4 jugadores</h4>
+        <h4 lang="en">Co-op for up to 4 players</h4>
+        <p lang="es">Con chat de voz de proximidad: si te alejas del grupo, dejas de oírlo.</p>
+        <p lang="en">With proximity voice chat: wander off and you stop hearing your friends.</p>
+      </div>
+    </article>
+    <article class="feat">
+      <img src="../assets/tln/elevator.jpg" width="1280" height="720" loading="lazy" alt="Interior del ascensor entre niveles" data-alt-es="Interior del ascensor entre niveles" data-alt-en="Inside the elevator between levels">
+      <div class="feat-body">
+        <h4 lang="es">Una pesadilla distinta en cada nivel</h4>
+        <h4 lang="en">A different nightmare every level</h4>
+        <p lang="es">Un hospital, una mansión… y más en camino.</p>
+        <p lang="en">A hospital, a mansion… and more on the way.</p>
+      </div>
+    </article>
+    <article class="feat">
+      <img src="../assets/tln/first-encounter.jpg" width="1280" height="720" loading="lazy" alt="Un enemigo del hospital acercándose" data-alt-es="Un enemigo del hospital acercándose" data-alt-en="A hospital enemy approaching">
+      <div class="feat-body">
+        <h4 lang="es">Enemigos que te perciben poco a poco</h4>
+        <h4 lang="en">Enemies that notice you gradually</h4>
+        <p lang="es">Te ven, te oyen y recuerdan dónde te escondiste.</p>
+        <p lang="en">They see you, hear you, and remember where you hid.</p>
+      </div>
+    </article>
+    <article class="feat">
+      <img src="../assets/tln/chase-stun.jpg" width="1280" height="720" loading="lazy" alt="Un jugador aturdiendo al enemigo durante una persecución" data-alt-es="Un jugador aturdiendo al enemigo durante una persecución" data-alt-en="A player stunning the enemy during a chase">
+      <div class="feat-body">
+        <h4 lang="es">Escóndete, distrae y sobrevive</h4>
+        <h4 lang="en">Hide, distract, survive</h4>
+        <p lang="es">Taquillas, ladrillos que lanzar y una linterna que no siempre conviene encender.</p>
+        <p lang="en">Lockers, bricks to throw, and a flashlight you may not want to turn on.</p>
+      </div>
+    </article>
+    <article class="feat">
+      <img src="../assets/tln/caught.jpg" width="1280" height="720" loading="lazy" alt="Un jugador caído esperando ayuda" data-alt-es="Un jugador caído esperando ayuda" data-alt-en="A downed player waiting for help">
+      <div class="feat-body">
+        <h4 lang="es">Nadie se queda atrás</h4>
+        <h4 lang="en">No one gets left behind</h4>
+        <p lang="es">Si caes, tus amigos pueden levantarte… si llegan a tiempo.</p>
+        <p lang="en">If you go down, your friends can revive you… if they make it in time.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="block g-sec" id="galeria">
+  <p class="eyebrow" lang="es">Galería</p>
+  <p class="eyebrow" lang="en">Gallery</p>
+  <h2 class="sec-title" lang="es">Un vistazo al juego</h2>
+  <h2 class="sec-title" lang="en">A look at the game</h2>
+  <div class="gallery">
+    <figure class="fig">
+      <video class="clip autoplay-view" src="../assets/tln/jumpscare.mp4" poster="../assets/tln/jumpscare.jpg" width="1280" height="720" aria-label="Jumpscare del juego / Jumpscare from the game" muted loop playsinline preload="none"></video>
+      <figcaption lang="es">Jumpscare</figcaption>
+      <figcaption lang="en">Jumpscare</figcaption>
+    </figure>
+    <figure class="fig">
+      <video class="clip autoplay-view" src="../assets/tln/elevator.mp4" poster="../assets/tln/elevator.jpg" width="1280" height="720" aria-label="El ascensor entre niveles / The elevator between levels" muted loop playsinline preload="none"></video>
+      <figcaption lang="es">El ascensor entre pesadillas</figcaption>
+      <figcaption lang="en">The elevator between nightmares</figcaption>
+    </figure>
+    <figure class="fig">
+      <video class="clip autoplay-view" src="../assets/tln/session.mp4" poster="../assets/tln/session.jpg" width="1280" height="720" aria-label="Una partida cooperativa / A co-op session" muted loop playsinline preload="none"></video>
+      <figcaption lang="es">Una partida con amigos</figcaption>
+      <figcaption lang="en">A session with friends</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ MI PARTE DEL DESARROLLO ============ -->
+<section class="block g-sec" id="desarrollo">
+  <p class="eyebrow" lang="es">Desarrollo</p>
+  <p class="eyebrow" lang="en">Development</p>
+  <h2 class="sec-title" lang="es">Mi parte del desarrollo</h2>
+  <h2 class="sec-title" lang="en">My part of the development</h2>
+  <p class="sec-lead" lang="es">Toda la programación del juego es mía. Estos son los sistemas principales, contados en corto.</p>
+  <p class="sec-lead" lang="en">All the programming in the game is mine. These are the main systems, told short.</p>
+    <article class="sys sys-row" id="s1">
+      <div class="sys-media">
+        <video class="clip autoplay-view" src="../assets/tln/first-encounter.mp4" poster="../assets/tln/first-encounter.jpg" width="1280" height="720" aria-label="Un enemigo detectando al jugador poco a poco / An enemy gradually detecting the player" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="sys-body">
+        <h4 lang="es"><span class="n">01</span>Percepción gradual</h4>
+        <h4 lang="en"><span class="n">01</span>Gradual perception</h4>
+        <p lang="es">Un enemigo que te detecta de golpe en cuanto entras en su vista es injusto y mata el sigilo. Cada enemigo lleva un medidor de sospecha por jugador que sube más rápido si estás cerca o corriendo y más despacio si estás lejos o agachado, y que baja si le das tiempo. A la mitad se acerca a investigar; lleno, te persigue, y así siempre ves venir el peligro y tienes margen para reaccionar.</p>
+        <p lang="en">An enemy that spots you the instant you enter its view feels unfair and kills stealth. Each enemy keeps a suspicion meter per player that fills faster when you're close or running and slower when you're far away or crouching, and drains if you give it time. At half it comes to investigate; full, it chases you, so you always see danger coming and have room to react.</p>
+      </div>
+    </article>
+    <article class="sys sys-solo" id="s2">
+      <h4 lang="es"><span class="n">02</span>Escondites con memoria</h4>
+      <h4 lang="en"><span class="n">02</span>Hiding spots with memory</h4>
+      <p lang="es">Si el enemigo siempre sabe en qué taquilla estás, esconderse no sirve; si nunca lo sabe, no da miedo. Solo va directo a tu escondite si te ha visto entrar; si no, de vez en cuando abre alguna taquilla cercana, y recuerda las que ya ha revisado para no repetir. Esconderse funciona, pero nunca es del todo seguro.</p>
+      <p lang="en">If the enemy always knows which locker you're in, hiding is pointless; if it never does, it isn't scary. It only goes straight to your hiding spot if it saw you get in; otherwise it occasionally checks a nearby locker, and remembers the ones it has already searched. Hiding works, but it's never completely safe.</p>
+    </article>
+    <article class="sys sys-row flip" id="s3">
+      <div class="sys-media">
+        <video class="clip autoplay-view" src="../assets/tln/two-hands.mp4" poster="../assets/tln/two-hands.jpg" width="1280" height="720" aria-label="Dos manos con objetos equipados / Two hands holding equipped items" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="sys-body">
+        <h4 lang="es"><span class="n">03</span>Objetos en la mano, sincronizados en red</h4>
+        <h4 lang="en"><span class="n">03</span>Networked held items</h4>
+        <p lang="es">En multijugador, equipar un objeto tiene que verse igual en todas las pantallas y encajar con la animación. El servidor decide cada cambio, la animación se reproduce en todos los jugadores y el objeto aparece en la mano justo en el momento marcado de la animación; cada objeto es un actor real (la linterna lleva su propia luz) y puedes llevarla en la mano izquierda mientras usas otro objeto. Lo que ves en tus manos es exactamente lo que ven tus amigos.</p>
+        <p lang="en">In multiplayer, equipping an item has to look the same on every screen and line up with the animation. The server decides every change, the animation plays for every player and the item appears in your hand right on the marked frame; every item is a real actor (the flashlight carries its own light), and you can hold it in your left hand while using something else. What you see in your hands is exactly what your friends see.</p>
+      </div>
+    </article>
+    <article class="sys sys-row" id="s4">
+      <div class="sys-media">
+        <video class="clip autoplay-view" src="../assets/tln/chase-stun.mp4" poster="../assets/tln/chase-stun.jpg" width="1280" height="720" aria-label="Aturdir a un enemigo con un ladrillo / Stunning an enemy with a brick" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="sys-body">
+        <h4 lang="es"><span class="n">04</span>Ruido y distracciones</h4>
+        <h4 lang="en"><span class="n">04</span>Noise and distractions</h4>
+        <p lang="es">El sigilo pierde gracia si lo único que importa es que no te vean. Los pasos (andando, corriendo o agachado), el silbato, las puertas y los objetos que caen hacen ruido, y los enemigos lo oyen según lo fuerte y lo cerca que sea. Un ladrillo lanzado atrae al enemigo hacia donde cae y, si le das, lo aturde: puedes cubrir a un compañero… o delatarte sin querer.</p>
+        <p lang="en">Stealth gets dull if the only thing that matters is not being seen. Footsteps (walking, running or crouching), whistling, doors and falling objects all make noise, and enemies hear it depending on how loud and how close it is. A thrown brick draws the enemy to where it lands and, if you hit it, stuns it: you can cover a friend… or give yourself away.</p>
+      </div>
+    </article>
+    <article class="sys sys-solo" id="s5">
+      <h4 lang="es"><span class="n">05</span>Voz de proximidad</h4>
+      <h4 lang="en"><span class="n">05</span>Proximity voice chat</h4>
+      <p lang="es">En un terror cooperativo la voz es parte del miedo, y un chat de voz tipo "llamada" rompe la inmersión. La voz de cada jugador sale de su personaje: se apaga con la distancia, se ahoga tras las paredes y cambia según la sala, y los muertos solo se oyen entre ellos. Si te separas del grupo dejas de oírlo, y los gritos de quien acaban de pillar se oyen desde la otra punta del pasillo.</p>
+      <p lang="en">In co-op horror, voice is part of the fear, and a "phone call" voice chat breaks immersion. Each player's voice comes from their character: it fades with distance, gets muffled behind walls and changes with the room, and dead players can only hear each other. Split from the group and you lose them, while the screams of whoever just got caught carry down the hall.</p>
+    </article>
+    <article class="sys sys-row sys-stack" id="s6">
+      <div class="sys-body">
+        <h4 lang="es"><span class="n">06</span>Caer, revivir y espectar</h4>
+        <h4 lang="en"><span class="n">06</span>Down, revive, spectate</h4>
+        <p lang="es">Morir en cooperativo y quedarse mirando una pantalla negra es aburrido. Cuando caes empiezas a desangrarte; un compañero puede levantarte con vendas, y si nadie llega pasas a ver la partida desde los ojos de los demás, todo decidido por el servidor. Rescatar a un amigo con el enemigo cerca es de los momentos más tensos de la partida.</p>
+        <p lang="en">Dying in co-op and staring at a black screen is boring. When you go down you start bleeding out; a friend can patch you up with bandages, and if nobody makes it you watch the match through the others' eyes, all handled by the server. Reviving a friend with the enemy nearby is one of the tensest moments in a run.</p>
+      </div>
+      <div class="sys-media pair">
+        <video class="clip autoplay-view" src="../assets/tln/caught.mp4" poster="../assets/tln/caught.jpg" width="1280" height="720" aria-label="Jugador caído y vista de espectador / Downed player and spectator view" muted loop playsinline preload="none"></video>
+        <video class="clip autoplay-view" src="../assets/tln/spectator.mp4" poster="../assets/tln/spectator.jpg" width="1280" height="720" aria-label="Jugador caído y vista de espectador / Downed player and spectator view" muted loop playsinline preload="none"></video>
+      </div>
+    </article>
+    <article class="sys sys-solo" id="s7">
+      <h4 lang="es"><span class="n">07</span>Una IA, muchas pesadillas</h4>
+      <h4 lang="en"><span class="n">07</span>One AI, many nightmares</h4>
+      <p lang="es">Cada pesadilla necesita un enemigo distinto, y reescribir la IA para cada uno no escala. Todos comparten el mismo árbol de comportamiento (patrullar, investigar, perseguir, revisar escondites, abrir puertas) y lo que cambia es su ficha de datos: vista, oído, velocidad, qué puede hacer y cómo te atrapa. Así nacen el doctor del hospital, la niña de la mansión y, en desarrollo, un payaso ciego que caza solo por el oído.</p>
+      <p lang="en">Every nightmare needs a different enemy, and rewriting the AI for each one doesn't scale. They all share the same behavior tree (patrol, investigate, chase, search hiding spots, open doors) and what changes is their data sheet: sight, hearing, speed, what they can do and how they catch you. That's how the hospital's doctor, the mansion's girl and, in development, a blind clown that hunts by sound alone came to be.</p>
+    </article>
+</section>
+
+<!-- ============ DETRAS DE LAS CAMARAS ============ -->
+<section class="block g-sec" id="detras">
+  <p class="eyebrow" lang="es">Detrás de las cámaras</p>
+  <p class="eyebrow" lang="en">Behind the scenes</p>
+  <h2 class="sec-title" lang="es">Historias del desarrollo</h2>
+  <h2 class="sec-title" lang="en">Development stories</h2>
+  <div class="cards">
+    <article class="card">
+      <h4 lang="es"><span class="n">D1</span>El crash al cambiar de nivel</h4>
+      <h4 lang="en"><span class="n">D1</span>The level-change crash</h4>
+      <p class="desc" lang="es">Al pasar de un nivel a otro, el audio del chat de voz seguía reproduciéndose sobre un nivel que ya no existía, y el juego se cerraba. La solución fue limpiar el audio de la voz justo antes de cada cambio de nivel.</p>
+      <p class="desc" lang="en">When moving from one level to the next, voice chat audio kept playing on a level that no longer existed, and the game crashed. The fix was to clean up the voice audio right before every level change.</p>
+    </article>
+    <article class="card">
+      <h4 lang="es"><span class="n">D2</span>Adiós a los tirones en red</h4>
+      <h4 lang="en"><span class="n">D2</span>No more network lag spikes</h4>
+      <p class="desc" lang="es">Con cuatro jugadores y voz, la partida daba tirones aunque todos estuvieran en la misma red. El anfitrión repartía muy poco ancho de banda a cada jugador; al subirlo, la partida va fluida.</p>
+      <p class="desc" lang="en">With four players and voice, the game stuttered even with everyone on the same network. The host was handing each player very little bandwidth; raising it made the game run smoothly.</p>
+    </article>
+    <article class="card">
+      <h4 lang="es"><span class="n">D3</span>Un enemigo ciego con la misma IA</h4>
+      <h4 lang="en"><span class="n">D3</span>A blind enemy on the same AI</h4>
+      <p class="desc" lang="es">Para el payaso del circo, que no ve y caza por el oído, no rehíce la IA: añadí a la IA base una opción para marcar al enemigo como ciego y sus propios valores de oído, y lo ajusté probando hasta que un ruido lejano solo le hiciera acercarse a mirar.</p>
+      <p class="desc" lang="en">For the circus clown, who can't see and hunts by sound, I didn't rebuild the AI: I added a "blind" option and its own hearing settings to the base AI, then tuned it until a distant noise only makes it come and look.</p>
+    </article>
+    <article class="card">
+      <h4 lang="es"><span class="n">D4</span>Jugar, apuntar, arreglar</h4>
+      <h4 lang="en"><span class="n">D4</span>Play, note, fix</h4>
+      <p class="desc" lang="es">Alberto llevó el juego a Devotion y fue recogiendo lo que la gente comentaba; desde casa yo iba arreglándolo y le pasaba builds nuevas para que pudieran jugar con las mejoras. Una partida de una hora con mis primos, grabada de principio a fin, me dejó otra buena lista de cosas que mejorar.</p>
+      <p class="desc" lang="en">Alberto took the game to Devotion and gathered what players said; from home I fixed things and sent him new builds so people could play with the improvements. An hour-long session with my cousins, recorded start to finish, gave me another solid list of things to improve.</p>
+    </article>
+    <article class="card wide-card card-video">
+      <div>
+        <h4 lang="es"><span class="n">D5</span>El portal que cambiaba al hacer la build</h4>
+        <h4 lang="en"><span class="n">D5</span>The portal that changed in the build</h4>
+        <p class="desc" lang="es">Probando la build me di cuenta de que el efecto del portal al cambiar de dimensión no se veía igual que en el editor. Es de esas cosas que solo aparecen al jugar la versión empaquetada, y por eso probamos siempre en build.</p>
+        <p class="desc" lang="en">While testing the build I noticed the portal's dimension-shift effect didn't look the same as in the editor. It's one of those things that only shows up in the packaged game, which is why we always test in a build.</p>
+      </div>
+      <video class="clip autoplay-view" src="../assets/tln/portal.mp4" poster="../assets/tln/portal.jpg" width="1280" height="720" aria-label="El efecto del portal al cambiar de dimensión / The portal dimension-shift effect" muted loop playsinline preload="none"></video>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PROXIMAMENTE ============ -->
+<section class="block g-sec" id="proximamente">
+  <p class="eyebrow" lang="es">Próximamente</p>
+  <p class="eyebrow" lang="en">Coming soon</p>
+  <h2 class="sec-title" lang="es">Lo que viene</h2>
+  <h2 class="sec-title" lang="en">What's next</h2>
+  <div class="panel soon" style="margin-top:22px">
+    <ul lang="es">
+      <li>El circo y su payaso ciego, que caza solo por el oído: en desarrollo.</li>
+      <li>Nuevas pesadillas en camino.</li>
+      <li>La página de Steam, en preparación.</li>
+    </ul>
+    <ul lang="en">
+      <li>The circus and its blind clown, which hunts by sound alone: in development.</li>
+      <li>More nightmares on the way.</li>
+      <li>The Steam page, in preparation.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CREDITOS ============ -->
+<section class="block g-sec" id="creditos">
+  <p class="eyebrow" lang="es">Créditos</p>
+  <p class="eyebrow" lang="en">Credits</p>
+  <h2 class="sec-title" lang="es">Quién hace el juego</h2>
+  <h2 class="sec-title" lang="en">Who makes the game</h2>
+  <div class="panel credits" style="margin-top:22px">
+    <ul lang="es">
+      <li><b>Fran León (PixellzDEV):</b> programación completa (IA, inventario, multijugador, voz, sistemas de juego, menús).</li>
+      <li><b>Alberto:</b> nivel y arte.</li>
+      <li><b>Marcos (colaborador):</b> modelado 3D, animaciones y algunos assets hechos a medida.</li>
+      <li>El resto de modelos y assets son de packs del marketplace.</li>
+      <li>Un proyecto de <b>Astral Studio</b> (Fran y Alberto).</li>
+    </ul>
+    <ul lang="en">
+      <li><b>Fran León (PixellzDEV):</b> all programming (AI, inventory, multiplayer, voice, gameplay systems, menus).</li>
+      <li><b>Alberto:</b> level and art.</li>
+      <li><b>Marcos (contributor):</b> 3D modeling, animations and some custom-made assets.</li>
+      <li>Other models and assets come from marketplace packs.</li>
+      <li>A project by <b>Astral Studio</b> (Fran and Alberto).</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="https://linktr.ee/pixellzdev" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linktree"/></svg><span lang="es">Sigue el desarrollo</span><span lang="en">Follow development</span></a>
+      <a class="btn" href="../"><span lang="es">Volver al portfolio</span><span lang="en">Back to portfolio</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wide">
+    <div class="foot-brand"><img src="../assets/favicon.png" alt="" width="28" height="28">
+      <span>Fran León · PixellzDEV</span></div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/francisco-javier-le%C3%B3n-p%C3%A9rez-8aa561298/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a href="https://www.youtube.com/@PixeIlzz" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+      <a href="https://pixellzdev.itch.io" target="_blank" rel="noopener" aria-label="itch.io" title="itch.io"><svg class="icon" aria-hidden="true"><use href="#i-itch"/></svg></a>
+      <a href="https://linktr.ee/pixellzdev" target="_blank" rel="noopener" aria-label="Linktree" title="Linktree"><svg class="icon" aria-hidden="true"><use href="#i-linktree"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
