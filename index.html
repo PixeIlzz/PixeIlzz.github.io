@@ -479,8 +479,8 @@ footer .socials{margin:0}
   <p class="eyebrow" lang="en">Projects</p>
   <h2 class="sec-title" lang="es">Casos de estudio</h2>
   <h2 class="sec-title" lang="en">Case studies</h2>
-  <p class="sec-lead" lang="es">Cada sistema explicado igual: el problema, lo que decidí y por qué gana a la solución obvia.</p>
-  <p class="sec-lead" lang="en">Every system explained the same way: the problem, what I decided and why it beats the obvious solution.</p>
+  <p class="sec-lead" lang="es">Los sistemas más interesantes de cada proyecto, en corto: el problema, cómo lo resolví y qué se consigue.</p>
+  <p class="sec-lead" lang="en">The most interesting systems of each project, in short: the problem, how I solved it and what it achieves.</p>
 </section>
 
 
@@ -489,277 +489,157 @@ footer .socials{margin:0}
   <p class="sec-label" lang="es">Proyecto 01</p>
   <p class="sec-label" lang="en">Project 01</p>
   <h3 class="ptitle">The Last Nightmare <span class="badge" lang="es">En desarrollo</span><span class="badge" lang="en">In development</span></h3>
-  <p class="tagline" lang="es">Coop de terror en Unreal Engine 5.8.</p>
+  <p class="tagline" lang="es">Terror cooperativo en Unreal Engine 5.8.</p>
   <p class="tagline" lang="en">Co-op horror in Unreal Engine 5.8.</p>
-  <p class="meta" lang="es">Vertical slice de sistemas · demo técnica, no un juego terminado</p>
-  <p class="meta" lang="en">Systems vertical slice · technical demo, not a finished game</p>
+  <p class="meta" lang="es">Demo técnica de sistemas · aún no es un juego terminado</p>
+  <p class="meta" lang="en">Technical systems demo · not a finished game yet</p>
 
   <div class="note" lang="es">
-    <b>Alcance.</b> Es una vertical slice: los sistemas funcionan, el juego no está
-    terminado. El arte y las mallas son packs de marketplace. Hay un segundo contribuidor
-    con perfil de nivel y arte; ninguno de los sistemas de IA, inventario o red es suyo.
+    <b>Alcance.</b> Los sistemas funcionan, pero el juego no está terminado. El arte viene de
+    packs del marketplace y un compañero se encarga del nivel y el arte; la IA, el inventario
+    y el multijugador son míos.
   </div>
   <div class="note" lang="en">
-    <b>Scope.</b> This is a vertical slice: the systems work, the game is not finished.
-    Art and meshes are marketplace packs. There is a second contributor doing level design
-    and art; none of the AI, inventory or networking systems are theirs.
+    <b>Scope.</b> The systems work, but the game is not finished. The art comes from
+    marketplace packs and a teammate handles level design and art; the AI, inventory and
+    multiplayer are mine.
   </div>
 
   <article class="sys">
-    <h4 lang="es"><span class="n">1.1</span>Percepción graduada por jugador</h4>
-    <h4 lang="en"><span class="n">1.1</span>Per-player graded perception</h4>
+    <h4 lang="es"><span class="n">1.1</span>Un enemigo que te detecta poco a poco</h4>
+    <h4 lang="en"><span class="n">1.1</span>An enemy that detects you gradually</h4>
     <p class="tech">AIPerception · C++ · Behavior Tree</p>
     <div class="qa">
       <div lang="es">
         <p class="k">Problema</p>
-        <p>AIPerception es binario: te ve o no te ve, y cambia de estado en un frame.
-        En terror eso produce dos fallos que se sienten mal: detección instantánea al
-        cruzar el borde del cono, y pérdida igual de rápida tras una esquina. En coop de 4
-        hay un tercero: con un solo «objetivo actual», el enemigo oscila entre dos jugadores
-        equidistantes y no persigue a ninguno.</p>
+        <p>Por defecto, la IA de Unreal te ve o no te ve, sin término medio: te detecta de golpe
+        y te olvida igual de rápido. En un juego de terror eso se siente raro, y con 4 jugadores
+        el enemigo dudaba entre dos y no perseguía a ninguno.</p>
       </div>
       <div lang="en">
         <p class="k">Problem</p>
-        <p>AIPerception is binary: it sees you or it doesn't, and it flips state in one
-        frame. In horror that produces two failures that feel wrong: instant detection when
-        you cross the edge of the cone, and equally instant loss around a corner. In
-        4-player co-op there is a third: with a single «current target», the enemy
-        oscillates between two equidistant players and chases neither.</p>
+        <p>By default, Unreal's AI either sees you or it doesn't, with nothing in between: it
+        detects you instantly and forgets you just as fast. In a horror game that feels wrong,
+        and with 4 players the enemy hesitated between two of them and chased neither.</p>
       </div>
       <div lang="es">
-        <p class="k">Qué decidí</p>
-        <p>Un medidor continuo 0→1 por jugador, almacenado en el AIController y no en el
-        pawn: el conocimiento del enemigo no es propiedad de su cuerpo. Sube con
-        <code>Gain × DistFactor × PostureFactor × Δt</code>. DistFactor interpola de 1.0 a
-        0.25 entre 500 y 1500 unidades; PostureFactor va de 0.35 agachado a 1.5 corriendo.
-        El umbral 0.5 escribe la posición a investigar; 1.0 escribe el objetivo.</p>
+        <p class="k">Solución</p>
+        <p>Cada jugador tiene un medidor de sospecha que se va llenando: más rápido si estás
+        cerca o corriendo, más lento si estás lejos o agachado. A la mitad, el enemigo va a
+        investigar; lleno, te persigue.</p>
       </div>
       <div lang="en">
-        <p class="k">What I decided</p>
-        <p>A continuous 0→1 meter per player, stored on the AIController and not on the
-        pawn: the enemy's knowledge is not a property of its body. It rises with
-        <code>Gain × DistFactor × PostureFactor × Δt</code>. DistFactor interpolates from
-        1.0 to 0.25 between 500 and 1500 units; PostureFactor goes from 0.35 crouched to
-        1.5 sprinting. Threshold 0.5 writes the position to investigate; 1.0 writes the
-        target.</p>
+        <p class="k">Solution</p>
+        <p>Each player has a suspicion meter that fills up: faster if you are close or running,
+        slower if you are far away or crouching. Half full, the enemy goes to investigate; full,
+        it chases you.</p>
       </div>
       <div lang="es">
-        <p class="k">Por qué gana a lo obvio</p>
-        <p>La solución ingenua es un temporizador — «si te veo N segundos, te detecto» — que
-        no distingue estar a 15 metros agachado de estar a 3 metros corriendo. Aquí sale una
-        curva que el jugador puede leer y contra la que puede jugar.</p>
+        <p class="k">Resultado</p>
+        <p>El jugador entiende por qué lo han pillado y puede jugar con ello: agacharse y
+        alejarse funciona. Y el enemigo prioriza al jugador que ya persigue, así no cambia de
+        objetivo a cada momento.</p>
       </div>
       <div lang="en">
-        <p class="k">Why it beats the obvious</p>
-        <p>The naive solution is a timer — «if I see you for N seconds, I detect you» —
-        which doesn't tell being 15 metres away crouched from 3 metres away sprinting.
-        This gives a curve the player can read and play against.</p>
+        <p class="k">Result</p>
+        <p>The player understands why they got caught and can play around it: crouching and
+        backing off works. And the enemy favours the player it is already chasing, so it
+        doesn't keep switching targets.</p>
       </div>
     </div>
     <div class="aside" lang="es">
-      <p class="k">Dos detalles que solo aparecen jugando</p>
-      <ul class="tight">
-        <li>Hold de 0.75 s antes de decaer, para que romper la línea de visión un frame no
-        devuelva el medidor a cero.</li>
-        <li>Sticky bonus de 0.15 al objetivo ya elegido, usado solo para comparar candidatos
-        y no para los umbrales. Mata la oscilación entre jugadores sin hacer al enemigo más
-        agresivo.</li>
-      </ul>
+      <p class="k">Por qué C++</p>
+      <p>Desde Blueprints no se puede cambiar el rango ni el ángulo de visión del enemigo
+      durante la partida, así que escribí una pequeña función en C++ que lo permite.</p>
     </div>
     <div class="aside" lang="en">
-      <p class="k">Two details that only show up in play</p>
-      <ul class="tight">
-        <li>A 0.75 s hold before decay, so breaking line of sight for one frame doesn't
-        drop the meter back to zero.</li>
-        <li>A 0.15 sticky bonus for the already-chosen target, used only to compare
-        candidates and not for the thresholds. It kills the oscillation between players
-        without making the enemy more aggressive.</li>
-      </ul>
-    </div>
-    <div class="aside" lang="es">
-      <p class="k">Integración</p>
-      <p>El sistema entró sin refactorizar nada aguas abajo: su única salida son claves de
-      blackboard que ya existían.</p>
-    </div>
-    <div class="aside" lang="en">
-      <p class="k">Integration</p>
-      <p>The system went in without refactoring anything downstream: its only output is
-      blackboard keys that already existed.</p>
-    </div>
-    <div class="aside" lang="es">
-      <p class="k">Por qué hay C++ aquí</p>
-      <p><code>SensesConfig</code> es <code>protected</code> + <code>EditDefaultsOnly</code>,
-      y <code>GetSenseConfig</code> / <code>ConfigureSense</code> no son <code>UFUNCTION</code>.
-      Sin un wrapper en C++ (UBlueprintFunctionLibrary), el DataAsset no puede gobernar radios
-      ni ángulo de visión en runtime.</p>
-    </div>
-    <div class="aside" lang="en">
-      <p class="k">Why C++ here</p>
-      <p><code>SensesConfig</code> is <code>protected</code> + <code>EditDefaultsOnly</code>,
-      and <code>GetSenseConfig</code> / <code>ConfigureSense</code> are not
-      <code>UFUNCTION</code>. Without a C++ wrapper (UBlueprintFunctionLibrary), the
-      DataAsset cannot drive sight radii or cone angle at runtime.</p>
+      <p class="k">Why C++</p>
+      <p>Blueprints can't change the enemy's sight range or angle during play, so I wrote a
+      small C++ function that allows it.</p>
     </div>
   </article>
 
   <article class="sys">
     <h4 lang="es"><span class="n">1.2</span>Escondites con memoria</h4>
     <h4 lang="en"><span class="n">1.2</span>Hiding spots with memory</h4>
-    <p class="tech" lang="es">Behavior Tree · blackboard · navegación</p>
-    <p class="tech" lang="en">Behavior Tree · blackboard · navigation</p>
+    <p class="tech" lang="es">Behavior Tree · navegación</p>
+    <p class="tech" lang="en">Behavior Tree · navigation</p>
     <div class="qa">
       <div lang="es">
         <p class="k">Problema</p>
-        <p>En un juego de esconderse, la taquilla es o inútil o invencible, y las dos son
-        malas. Hace falta que el enemigo abra la taquilla correcta por la razón correcta: la
-        que te vio usar.</p>
+        <p>Si el enemigo nunca abre las taquillas, esconderse es invencible; si siempre sabe
+        dónde estás, no sirve de nada. Tiene que encontrarte solo si te ha visto meterte.</p>
       </div>
       <div lang="en">
         <p class="k">Problem</p>
-        <p>In a hiding game, the locker is either useless or unbeatable, and both are bad.
-        What is needed is for the enemy to open the right locker for the right reason: the
-        one it saw you use.</p>
+        <p>If the enemy never opens lockers, hiding is unbeatable; if it always knows where you
+        are, hiding is useless. It should only find you if it saw you get in.</p>
       </div>
       <div lang="es">
-        <p class="k">Qué decidí</p>
-        <p>El escondite no le dice a la IA «estoy ocupado», le dice «este jugador acaba de
-        meterse aquí», y es la IA quien decide si eso le consta. El gate es
-        <code>(tiempo desde que lo vio ≤ 0.5 s) &amp;&amp; (sospecha ≥ umbral)</code>,
-        reutilizando el sello de tiempo del sistema de percepción para distinguir «te vi
-        entrar» de «te metiste cuando no miraba». Un jugador que no está en el mapa de
-        percepción devuelve 0.0 y el gate se cierra solo: el comportamiento por defecto sale
-        gratis.</p>
+        <p class="k">Solución</p>
+        <p>Cuando te escondes, la taquilla avisa al enemigo, pero él solo reacciona si te vio
+        entrar y ya sospechaba de ti. Va a la taquilla más cercana por el camino real (no en
+        línea recta) y recuerda las que ya ha revisado.</p>
       </div>
       <div lang="en">
-        <p class="k">What I decided</p>
-        <p>The hiding spot doesn't tell the AI «I'm occupied», it tells it «this player just
-        got in here», and the AI decides whether it knows that. The gate is
-        <code>(time since it saw them ≤ 0.5 s) &amp;&amp; (suspicion ≥ threshold)</code>,
-        reusing the timestamp from the perception system to tell «I saw you go in» from «you
-        got in while I wasn't looking». A player not in the perception map returns 0.0 and
-        the gate closes by itself: the default behaviour comes for free.</p>
+        <p class="k">Solution</p>
+        <p>When you hide, the locker notifies the enemy, but it only reacts if it saw you go in
+        and was already suspicious. It walks to the nearest locker by the real path (not a
+        straight line) and remembers the ones it has already checked.</p>
       </div>
       <div lang="es">
-        <p class="k">Por qué gana a lo obvio</p>
-        <p>«Si el jugador está escondido, ve a esa taquilla» es un aimbot. «Revisa taquillas
-        al azar» es ruido. Aquí hay tres piezas combinadas:</p>
-        <ul class="tight">
-          <li>Elección por coste de path, no distancia recta: una taquilla a 5 m al otro lado
-          de una pared no es la más cercana.</li>
-          <li>Lista negra de taquillas ya revisadas, que se limpia entera en cuanto vuelve a
-          verte, porque a partir de ahí la información vieja no vale.</li>
-          <li>Rama aparte de curiosidad ociosa que abre taquillas al azar de vez en cuando:
-          así abrir una taquilla no es información fiable para el jugador.</li>
-        </ul>
+        <p class="k">Resultado</p>
+        <p>Esconderse funciona, pero no siempre. Y como el enemigo también abre taquillas al
+        azar de vez en cuando, verle abrir una no te dice si ha encontrado a alguien.</p>
       </div>
       <div lang="en">
-        <p class="k">Why it beats the obvious</p>
-        <p>«If the player is hidden, go to that locker» is an aimbot. «Check random lockers»
-        is noise. Three pieces combined here:</p>
-        <ul class="tight">
-          <li>Choice by path cost, not straight-line distance: a locker 5 m away on the
-          other side of a wall is not the closest one.</li>
-          <li>A blacklist of already-checked lockers, wiped entirely as soon as it sees you
-          again, because from that point old information is worthless.</li>
-          <li>A separate idle-curiosity branch that opens random lockers now and then: so
-          opening a locker is not reliable information for the player.</li>
-        </ul>
+        <p class="k">Result</p>
+        <p>Hiding works, but not always. And since the enemy also opens random lockers now and
+        then, seeing it open one doesn't tell you whether it found someone.</p>
       </div>
-    </div>
-    <div class="aside" lang="es">
-      <p class="k">Control de prioridad</p>
-      <p>Con decoradores del árbol y observer aborts puestos a mano rama por rama, no con
-      banderas.</p>
-    </div>
-    <div class="aside" lang="en">
-      <p class="k">Priority control</p>
-      <p>With tree decorators and observer aborts set by hand branch by branch, not with
-      flags.</p>
     </div>
   </article>
 
   <article class="sys">
-    <h4 lang="es"><span class="n">1.3</span>Equipamiento en red</h4>
-    <h4 lang="en"><span class="n">1.3</span>Networked equipping</h4>
-    <p class="tech" lang="es">Replicación de Unreal · RPCs · animation notifies</p>
-    <p class="tech" lang="en">Unreal replication · RPCs · animation notifies</p>
+    <h4 lang="es"><span class="n">1.3</span>Equipar objetos en multijugador</h4>
+    <h4 lang="en"><span class="n">1.3</span>Equipping items in multiplayer</h4>
+    <p class="tech" lang="es">Replicación · RPCs · animaciones</p>
+    <p class="tech" lang="en">Replication · RPCs · animations</p>
     <div class="qa">
       <div lang="es">
         <p class="k">Problema</p>
-        <p>Equipar con animación deja de ser una asignación de variable y pasa a ser una
-        transición con duración. Dos frentes a la vez: la entrada del jugador es más rápida
-        que la animación (tres giros de rueda en medio segundo), y en coop el resultado tiene
-        que ser el mismo en cuatro máquinas, incluida la mano del compañero, que no tiene
-        predicción local.</p>
+        <p>Cambiar de objeto lleva una animación. Si el jugador cambia muy rápido (tres giros
+        de rueda en medio segundo) y hay 4 jugadores conectados, es fácil que cada uno vea algo
+        distinto o que el objeto aparezca flotando antes de que la mano llegue.</p>
       </div>
       <div lang="en">
         <p class="k">Problem</p>
-        <p>Equipping with animation stops being a variable assignment and becomes a
-        transition with duration. Two fronts at once: player input is faster than the
-        animation (three wheel scrolls in half a second), and in co-op the result has to be
-        the same on four machines, including the teammate's hand, which has no local
-        prediction.</p>
+        <p>Switching items plays an animation. If the player switches very fast (three wheel
+        scrolls in half a second) with 4 players connected, it's easy for each of them to see
+        something different, or for the item to float before the hand gets there.</p>
       </div>
       <div lang="es">
-        <p class="k">Qué decidí</p>
-        <p>Máquina de estados de tres fases que serializa equipar y desequipar. Si hay algo
-        en la mano, se guarda la intención, se lanza el montage de desequipar y el nuevo
-        objeto entra cuando ese termina. El objeto se spawnea oculto y lo revela un notify a
-        mitad de la animación: nunca hay un frame con el objeto flotando en la pose de
-        reposo.</p>
+        <p class="k">Solución</p>
+        <p>Cada cambio pasa por el servidor y sigue siempre el mismo orden: guardar el objeto
+        actual, sacar el nuevo y mostrarlo justo cuando la mano lo coge en la animación. Si el
+        jugador cambia varias veces seguidas, solo cuenta la última.</p>
       </div>
       <div lang="en">
-        <p class="k">What I decided</p>
-        <p>A three-phase state machine that serialises equip and unequip. If something is in
-        hand, the intent is stored, the unequip montage is played, and the new item enters
-        when that one ends. The item spawns hidden and a notify halfway through the
-        animation reveals it: there is never a frame with the item floating in the idle
-        pose.</p>
+        <p class="k">Solution</p>
+        <p>Every switch goes through the server and always follows the same order: put away
+        the current item, take out the new one and show it right when the hand grabs it in the
+        animation. If the player switches several times in a row, only the last one counts.</p>
       </div>
       <div lang="es">
-        <p class="k">Por qué gana a lo obvio</p>
-        <p>Asignar la variable y lanzar un multicast se rompe de tres maneras conocidas: el
-        objeto salta a la mano antes de que la mano se mueva, pulsar rápido desincroniza
-        cliente y servidor, y un multicast lanzado desde un cliente no replica.</p>
+        <p class="k">Resultado</p>
+        <p>Todos los jugadores ven lo mismo, sin objetos flotando ni desincronizaciones. Y como
+        cada objeto es un actor real en la mano, la linterna puede tener su propia luz.</p>
       </div>
       <div lang="en">
-        <p class="k">Why it beats the obvious</p>
-        <p>Assigning the variable and firing a multicast breaks in three known ways: the
-        item jumps to the hand before the hand moves, pressing fast desyncs client and
-        server, and a multicast fired from a client does not replicate.</p>
+        <p class="k">Result</p>
+        <p>Every player sees the same thing, with no floating items or desyncs. And since each
+        item is a real actor in the hand, the flashlight can have its own light.</p>
       </div>
-    </div>
-    <div class="aside" lang="es">
-      <p class="k">Dos decisiones concretas</p>
-      <ul class="tight">
-        <li>Un solo campo de intención en vez de una cola: tres giros de rueda equipan el
-        último objeto, no los tres en fila.</li>
-        <li>El objeto equipado es un actor real anclado al socket, no una malla intercambiada.
-        Cuesta más en red, pero permite que la linterna tenga su spotlight y el llavero su
-        propio AnimBP.</li>
-      </ul>
-    </div>
-    <div class="aside" lang="en">
-      <p class="k">Two concrete decisions</p>
-      <ul class="tight">
-        <li>A single intent field instead of a queue: three wheel scrolls equip the last
-        item, not all three in a row.</li>
-        <li>The equipped item is a real actor attached to the socket, not a swapped mesh. It
-        costs more over the network, but it lets the flashlight have its own spotlight and
-        the keyring its own AnimBP.</li>
-      </ul>
-    </div>
-    <div class="aside" lang="es">
-      <p class="k">Ruta</p>
-      <p>RPC al servidor → mutación autoritativa → multicast de animación, con RepNotify para
-      que los simulated proxies reconstruyan el enganche sin depender de haber recibido el
-      RPC.</p>
-    </div>
-    <div class="aside" lang="en">
-      <p class="k">Path</p>
-      <p>RPC to the server → authoritative mutation → animation multicast, with RepNotify so
-      simulated proxies rebuild the attachment without depending on having received the
-      RPC.</p>
     </div>
   </article>
 </section>
@@ -771,148 +651,101 @@ footer .socials{margin:0}
   <h3 class="ptitle">HillClimb3D</h3>
   <p class="tagline" lang="es">Recreación 3D de Hill Climb Racing.</p>
   <p class="tagline" lang="en">3D recreation of Hill Climb Racing.</p>
-  <p class="meta" lang="es">Unreal Engine 5.8 · física arcade sobre Chaos Vehicles</p>
-  <p class="meta" lang="en">Unreal Engine 5.8 · arcade physics on top of Chaos Vehicles</p>
+  <p class="meta" lang="es">Unreal Engine 5.8 · física de vehículos con C++</p>
+  <p class="meta" lang="en">Unreal Engine 5.8 · vehicle physics with C++</p>
 
   <div class="note" lang="es">
-    <b>Base de partida.</b> Parte del Advanced Vehicle Template de Epic. Lo mío es el
-    componente de asistencia arcade en C++, el GameMode y el setup completo del vehículo
-    Chaos.
+    <b>Base de partida.</b> Parte de la plantilla de vehículos de Epic. Lo mío es el componente
+    en C++ que hace que la conducción se sienta arcade, el GameMode y la configuración del
+    vehículo.
   </div>
   <div class="note" lang="en">
-    <b>Starting point.</b> Built on Epic's Advanced Vehicle Template. Mine is the arcade
-    assist component in C++, the GameMode, and the full Chaos vehicle setup.
+    <b>Starting point.</b> Built on Epic's vehicle template. Mine is the C++ component that
+    makes the driving feel arcade, the GameMode and the vehicle setup.
   </div>
 
   <article class="sys">
-    <h4 lang="es"><span class="n">2.1</span>Control aéreo arcade</h4>
-    <h4 lang="en"><span class="n">2.1</span>Arcade air control</h4>
-    <p class="tech" lang="es">C++ sobre Chaos Vehicles</p>
-    <p class="tech" lang="en">C++ on top of Chaos Vehicles</p>
+    <h4 lang="es"><span class="n">2.1</span>Control en el aire</h4>
+    <h4 lang="en"><span class="n">2.1</span>Air control</h4>
+    <p class="tech">C++ · Chaos Vehicles</p>
     <div class="qa">
       <div lang="es">
         <p class="k">Problema</p>
-        <p>El coche tiene que girar en el aire con el acelerador y aterrizar sobre las ruedas.
-        Chaos simula un rígido con cuatro ruedas y no tiene ninguna noción de esa intención.
-        Además, en pendientes fuertes a baja velocidad la fricción del neumático patina y el
-        coche se queda muerto en la cuesta.</p>
+        <p>En el aire, el coche tiene que girar con el acelerador y aterrizar sobre las ruedas,
+        pero la física de Unreal no sabe nada de eso. Además, en cuestas empinadas a poca
+        velocidad el coche se quedaba atascado.</p>
       </div>
       <div lang="en">
         <p class="k">Problem</p>
-        <p>The car has to rotate in the air with the throttle and land on its wheels. Chaos
-        simulates a rigid body with four wheels and has no notion of that intent. On top of
-        that, on steep slopes at low speed the tyre friction slips and the car dies on the
-        hill.</p>
+        <p>In the air, the car has to rotate with the throttle and land on its wheels, but
+        Unreal's physics knows nothing about that. On top of that, on steep slopes at low speed
+        the car got stuck.</p>
       </div>
       <div lang="es">
-        <p class="k">Por qué falla lo obvio</p>
-        <p>Rotar el actor directamente en el aire (<code>SetActorRotation</code> o interpolar
-        el rotador) se rompe de tres formas. Mover kinemáticamente un cuerpo que el solver
-        simula descarta su velocidad angular, así que el coche se congela al soltar y se
-        pierde toda la inercia. En el aterrizaje el rígido llega con una rotación que el
-        solver no predijo, las ruedas penetran el terreno y el coche salta. Y con substepping
-        asíncrono, el hilo de juego escribe la transform mientras el de física integra desde
-        la anterior: jitter visible.</p>
+        <p class="k">Solución</p>
+        <p>Girar el coche "a mano" rompe la física: pierde la inercia, rebota al aterrizar y
+        tiembla. En vez de eso le aplico fuerzas y giros, como lo haría la propia simulación. Un
+        rayo bajo el coche detecta si toca suelo: en el suelo lo empuja hacia delante; en el
+        aire, lo hace girar.</p>
       </div>
       <div lang="en">
-        <p class="k">Why the obvious fails</p>
-        <p>Rotating the actor directly in the air (<code>SetActorRotation</code>, or
-        interpolating the rotator) breaks in three ways. Moving a body the solver is
-        simulating kinematically discards its angular velocity, so the car freezes on
-        release and all inertia is lost. On landing the rigid body arrives with a rotation
-        the solver did not predict, the wheels penetrate the terrain and the car jumps. And
-        with async substepping, the game thread writes the transform while the physics
-        thread integrates from the previous one: visible jitter.</p>
+        <p class="k">Solution</p>
+        <p>Rotating the car "by hand" breaks the physics: it loses inertia, bounces on landing
+        and jitters. Instead I apply forces and torque, the way the simulation itself would. A
+        ray under the car detects whether it is on the ground: on the ground it pushes it
+        forward; in the air, it rotates it.</p>
       </div>
       <div lang="es">
-        <p class="k">Qué decidí</p>
-        <p>El solver nunca deja de ser la autoridad. Se le habla solo con <code>AddForce</code>
-        y <code>AddTorqueInRadians</code>, y se le añade el único estado que no expone
-        cómodamente: si el coche toca suelo, calculado con un raycast propio a lo largo del eje
-        local del chasis. El trazo rota con el coche, así que en una rampa a 40° sigue apuntando
-        perpendicular a la carrocería. Ese flag reparte todo lo demás: en suelo, empuje de
-        tracción; en aire, torque de pitch sobre el eje lateral del chasis.</p>
+        <p class="k">Resultado</p>
+        <p>El coche conserva su inercia y aterriza bien. Al soltar el acelerador en el aire se
+        endereza solo, así que nunca te quedas con un aterrizaje imposible, pero mientras pulsas
+        tienes el control total.</p>
       </div>
       <div lang="en">
-        <p class="k">What I decided</p>
-        <p>The solver never stops being the authority. It is spoken to only with
-        <code>AddForce</code> and <code>AddTorqueInRadians</code>, and it is given the one
-        piece of state it does not expose conveniently: whether the car is touching ground,
-        computed with my own raycast along the chassis local axis. The trace rotates with the
-        car, so on a 40° ramp it still points perpendicular to the body. That flag dispatches
-        everything else: on ground, traction push; in air, pitch torque about the chassis
-        lateral axis.</p>
+        <p class="k">Result</p>
+        <p>The car keeps its momentum and lands cleanly. Releasing the throttle in the air
+        straightens it out on its own, so you never end up with an impossible landing, but while
+        you hold it you have full control.</p>
       </div>
-    </div>
-    <div class="aside" lang="es">
-      <p class="k">El detalle que hace que se sienta bien</p>
-      <p>Auto-nivelado con banda muerta. Al soltar el acelerador en el aire, un torque
-      proporcional al ángulo de morro endereza el coche solo, así que el jugador nunca se queda
-      con un aterrizaje imposible, pero mientras pulsa tiene control total. Es un asistente de
-      aterrizaje disfrazado de física. Todo se aplica como aceleraciones y no como fuerzas, para
-      que el comportamiento no dependa de la masa.</p>
-    </div>
-    <div class="aside" lang="en">
-      <p class="k">The detail that makes it feel good</p>
-      <p>Auto-levelling with a dead band. On releasing the throttle in the air, a torque
-      proportional to the nose angle straightens the car by itself, so the player never ends
-      up with an impossible landing, but while holding it they keep full control. It is a
-      landing assist disguised as physics. Everything is applied as accelerations rather than
-      forces, so behaviour does not depend on mass.</p>
     </div>
   </article>
 
   <article class="sys">
-    <h4 lang="es"><span class="n">2.2</span>Detección de vueltas</h4>
-    <h4 lang="en"><span class="n">2.2</span>Flip detection</h4>
-    <p class="tech" lang="es">C++ · integración de velocidad angular</p>
-    <p class="tech" lang="en">C++ · angular velocity integration</p>
+    <h4 lang="es"><span class="n">2.2</span>Contar vueltas en el aire</h4>
+    <h4 lang="en"><span class="n">2.2</span>Counting flips in the air</h4>
+    <p class="tech">C++</p>
     <div class="qa">
       <div lang="es">
         <p class="k">Problema</p>
-        <p>Dar puntos por cada 360° completo en el aire, en las dos direcciones, encadenando
-        vueltas, y solo mientras el coche no toca suelo.</p>
+        <p>Dar puntos por cada vuelta completa en el aire, hacia delante o hacia atrás, también
+        si encadenas varias seguidas.</p>
       </div>
       <div lang="en">
         <p class="k">Problem</p>
-        <p>Award points for every full 360° in the air, in both directions, chaining flips,
-        and only while the car is not touching ground.</p>
+        <p>Award points for every full flip in the air, forwards or backwards, including
+        several in a row.</p>
       </div>
       <div lang="es">
-        <p class="k">Por qué falla lo obvio</p>
-        <p>Leer el pitch del rotador y detectar el cruce de ±180 no funciona, y no por
-        precisión. En Unreal el pitch está confinado a [-90, 90]: el valor sube a 90, rebota y
-        baja, mientras roll y yaw pegan un salto de 180. La vuelta es literalmente invisible en
-        el pitch. Es gimbal lock, no se arregla con épsilons. Y aunque no lo fuera, el pitch del
-        mundo no es la vuelta del coche: una vuelta en una rampa girada 30° en yaw no es una
-        rotación de pitch mundial.</p>
+        <p class="k">Solución</p>
+        <p>Leer el ángulo del coche no sirve: Unreal lo limita entre -90° y 90°, así que una
+        vuelta completa nunca aparece. En su lugar sumo lo rápido que gira el coche sobre su
+        propio eje, y cada 360° es una vuelta.</p>
       </div>
       <div lang="en">
-        <p class="k">Why the obvious fails</p>
-        <p>Reading the rotator pitch and detecting the ±180 crossing does not work, and not
-        because of precision. In Unreal, pitch is confined to [-90, 90]: the value climbs to
-        90, bounces and comes back down, while roll and yaw jump by 180. The flip is literally
-        invisible in pitch. It is gimbal lock; epsilons do not fix it. And even if it were not,
-        world pitch is not the car's flip: a flip on a ramp rotated 30° in yaw is not a world
-        pitch rotation.</p>
+        <p class="k">Solution</p>
+        <p>Reading the car's angle doesn't work: Unreal limits it to between -90° and 90°, so a
+        full flip never shows up. Instead I add up how fast the car spins around its own axis,
+        and every 360° is one flip.</p>
       </div>
       <div lang="es">
-        <p class="k">Qué decidí</p>
-        <p>No se leen ángulos en ningún momento. Se integra la velocidad angular proyectada
-        sobre el eje derecho del propio coche. Es continua, no tiene wrap ni singularidades, y
-        al estar en el marco del cuerpo funciona sea cual sea la orientación de la pista. Al
-        superar 360° se resta conservando el signo en vez de poner a cero, así las vueltas
-        encadenadas no pierden el resto y un doble backflip cuenta dos. Como el signo se
-        conserva, backflip y frontflip puntúan igual sin código extra.</p>
+        <p class="k">Resultado</p>
+        <p>Funciona en cualquier rampa y dirección, y un doble backflip cuenta como dos
+        vueltas.</p>
       </div>
       <div lang="en">
-        <p class="k">What I decided</p>
-        <p>No angles are read at any point. The angular velocity projected onto the car's own
-        right axis is integrated. It is continuous, has no wrap or singularities, and being in
-        body space it works whatever the track orientation. On passing 360° it is subtracted
-        preserving the sign instead of zeroed, so chained flips do not lose the remainder and a
-        double backflip counts twice. Because the sign is preserved, backflip and frontflip
-        score the same with no extra code.</p>
+        <p class="k">Result</p>
+        <p>It works on any ramp and in any direction, and a double backflip counts as two
+        flips.</p>
       </div>
     </div>
     <figure>
